@@ -1,0 +1,217 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Specialist Portfolio: site plan</title>
+<style>
+  /* Visual concept: white and lilac, generous space, large type, card structure */
+  :root {
+    --bg: #ffffff;
+    --surface: #faf8ff;
+    --fg: #1d1b26;
+    --muted: #6e6a7c;
+    --line: #e7e2f3;
+    --accent: #8b6fd6;
+    --accent-soft: #ece6fb;
+    --accent-fg: #5a40a8;
+    --note: #f6f1ff;
+    --note-fg: #4c3a7a;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141219;
+      --surface: #1c1924;
+      --fg: #f1eefa;
+      --muted: #a19bb3;
+      --line: #2e2a3d;
+      --accent: #b8a3ef;
+      --accent-soft: #2a2442;
+      --accent-fg: #d4c6ff;
+      --note: #211d30;
+      --note-fg: #d9ccff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141219;
+    --surface: #1c1924;
+    --fg: #f1eefa;
+    --muted: #a19bb3;
+    --line: #2e2a3d;
+    --accent: #b8a3ef;
+    --accent-soft: #2a2442;
+    --accent-fg: #d4c6ff;
+    --note: #211d30;
+    --note-fg: #d9ccff;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 48px;
+  }
+  main { max-width: 980px; margin: 0 auto; display: grid; gap: 24px; }
+  h1 { font-size: clamp(30px, 5.5vw, 48px); line-height: 1.1; margin: 0 0 10px; text-wrap: balance; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px;
+    min-width: 0;
+  }
+  .positioning { font-size: clamp(22px, 3.6vw, 30px); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  .tag {
+    display: inline-block; font-size: 12px; padding: 3px 10px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent-fg);
+  }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .nav span { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+  .kpis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .kpi { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--bg); }
+  .kpi strong { display: block; font-size: 36px; color: var(--accent-fg); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .table-wrap { overflow-x: auto; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  .note {
+    background: var(--note); color: var(--note-fg);
+    border-radius: 14px; padding: 14px 16px; font-size: 14px;
+  }
+  .flag { color: var(--note-fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="card">
+    <div class="label">Site plan · final draft for review · EN (primary) + DE</div>
+    <h1>Digital Specialist Portfolio</h1>
+    <p class="muted">Structure and content, based on your answers. Site copy is in English. The German version mirrors the English structure and is translated with AI.</p>
+  </header>
+
+  <section class="card">
+    <div class="label">1. Positioning</div>
+    <p class="positioning">Digital Specialist. Connecting creativity, technology and people. I combine design, digital content, AI tools and organizational skills to create meaningful digital experiences.</p>
+  </section>
+
+  <section class="card">
+    <div class="label">2. Navigation and About</div>
+    <div class="nav"><span>About</span><span>Projects</span><span>Skills</span><span>Contact</span></div>
+    <ul>
+      <li><strong>About:</strong> who I am and my professional experience. Under <em>Professional Experience</em> the page states that the company's annual plan was met. It links to the company's program pages on its official website. No company figures are shown.</li>
+      <li><strong>Projects:</strong> the portfolio, grouped into four categories (section 3).</li>
+      <li><strong>Skills:</strong> tools, technologies and skills in progress (section 4).</li>
+      <li><strong>Contact:</strong> <span class="flag">Coming later.</span> Not published yet.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="label">3. Project categories</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Content</th><th>Type of experience</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Social Media Design</td>
+            <td>Visual content, posts and announcements for the company's social media. Links to the company's official website where relevant.</td>
+            <td><span class="tag">Professional</span></td>
+          </tr>
+          <tr>
+            <td>Print Design</td>
+            <td>Flyers and information materials. Publication permission received from the company. Multilingual adaptation for 10 languages, including Arabic: text and design adapted, with right-to-left direction, alignment and element placement. Course participant photos are <strong>not</strong> published, as consent covers only the company.</td>
+            <td><span class="tag">Professional</span></td>
+          </tr>
+          <tr>
+            <td>UI/UX &amp; Web Design</td>
+            <td>Website, landing page and mobile app design projects (study projects).</td>
+            <td><span class="tag">Study project</span></td>
+          </tr>
+          <tr>
+            <td>AI &amp; Content Creation</td>
+            <td>Own educational TikTok and Instagram projects, active since May 2026. TikTok: 30 000 followers. Instagram: 15 000 followers. Individual videos reached 200 000 to 300 000 views. Educational video content for German, based on songs, created with AI.</td>
+            <td><span class="tag">Self-initiated</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px; font-size:14px">The structure allows adding new projects and directions later.</p>
+  </section>
+
+  <section class="card">
+    <div class="label">4. Skills</div>
+    <ul>
+      <li><strong>Tools in use:</strong> Canva, Figma, ChatGPT, Claude, Leonardo AI, Grok.</li>
+      <li><strong>Currently learning:</strong> WordPress and Elementor. Shown with this label, not as an established skill.</li>
+      <li><strong>Currently learning:</strong> Motion Design. The hero folder animation is developed independently.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="label">5. Home page</div>
+    <ol>
+      <li><strong>Hero:</strong> the positioning sentence. On the right, an interactive lilac folder with a Motion Design animation. When opened, the four project categories appear.</li>
+      <li><strong>Categories:</strong> the four categories from the folder, each linking to its projects.</li>
+      <li>
+        <strong>Key achievements:</strong> three figures on the home page.
+        <div class="kpis" style="margin-top:14px">
+          <div class="kpi"><strong>45K+</strong>Followers, TikTok and Instagram combined</div>
+          <div class="kpi"><strong>1M+</strong>Monthly video views</div>
+          <div class="kpi"><strong>10</strong>Languages for visual material adaptation</div>
+        </div>
+        <p class="note" style="margin-top:14px"><span class="flag">To confirm before publication:</span> the period and platform for "1M+ monthly video views" (TikTok, Instagram, or both; which month or period).</p>
+      </li>
+      <li><strong>Calls to action:</strong> <em>Explore my work</em> (to Projects) and <em>View CV</em> (opens the CV on the site for viewing).</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="label">6. Visual concept</div>
+    <ul>
+      <li>White and lilac colour palette.</li>
+      <li>Modern minimalism with large typography.</li>
+      <li>Spacious card structure.</li>
+      <li>Interactive elements and smooth animations, with the hero folder as the main one.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="label">7. Languages, CV and personal details</div>
+    <ul>
+      <li><strong>Languages:</strong> English is primary. German mirrors the English structure exactly and is translated with AI.</li>
+      <li><strong>CV:</strong> German version ready, opens on the site from <em>View CV</em>. <span class="flag">English version: still open.</span></li>
+      <li><strong>Location:</strong> Erfurt, Germany.</li>
+      <li><strong>Not shown for now:</strong> relocation readiness and availability.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="label">8. Open questions</div>
+    <ul>
+      <li>English CV: is it ready, or will it be prepared later?</li>
+      <li>Contact details and social media links: to be added later. Which ones will be shown?</li>
+      <li>"1M+ monthly video views": which platform (TikTok, Instagram, or both) and which period?</li>
+      <li>Before publication, should the German translation be checked by a native speaker, in addition to AI translation?</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
+
+</body></html>

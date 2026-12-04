@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Digital Specialist portfolio: design, digital content, AI tools and multilingual materials. Erfurt, Germany." />
+    <title>Digital Specialist — Portfolio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <strong class="logo">PORTFOLIO</strong>
+        <nav aria-label="Main">
+          <a href="#about" data-info="About">About</a>
+          <a href="#projects" id="navProjects">Projects</a>
+          <a href="#skills" data-info="Skills">Skills</a>
+          <a href="#contact" data-info="Contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <div class="eyebrow">DESIGN · CONTENT · AI · WEB</div>
+          <h1>Digital <span>Specialist</span></h1>
+          <p class="lead">Connecting creativity, technology and people.</p>
+          <p class="desc">
+            I design visual and digital content, create multilingual materials and bring ideas to life with modern tools.
+          </p>
+          <div class="actions">
+            <button class="btn" id="explore">Explore my work ↗</button>
+            <button class="btn secondary" data-info="View CV">View CV</button>
+          </div>
+        </div>
+
+        <div class="stage" id="projects">
+          <div class="glow"></div>
+          <span class="spark" aria-hidden="true">✦</span>
+          <span class="spark s2" aria-hidden="true">✧</span>
+          <button class="project p1" data-info="Social Media Design">Social Media Design</button>
+          <button class="project p2" data-info="Print Design">Print Design</button>
+          <button class="project p3" data-info="UI/UX &amp; Web Design">UI/UX &amp; Web Design</button>
+          <button class="project p4" data-info="AI &amp; Content Creation">AI &amp; Content Creation</button>
+          <button class="folder" id="folder" aria-label="Open portfolio" aria-expanded="false">
+            <span class="folder-motion">
+              <span class="folder-float">
+                <span class="back"></span>
+                <span class="paper"></span>
+                <span class="paper two"></span>
+                <span class="front">✧</span>
+              </span>
+            </span>
+          </button>
+          <span class="hint" id="hint" aria-live="polite">Click to open my portfolio</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Key achievements">
+        <div><b>45K+</b><small>Followers across TikTok &amp; Instagram</small></div>
+        <div><b>1M+</b><small>Monthly video views</small></div>
+        <div><b>10</b><small>Languages for visual material adaptation</small></div>
+      </section>
+    </main>
+
+    <dialog id="detail">
+      <h2 id="detailTitle"></h2>
+      <p id="detailText"></p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
