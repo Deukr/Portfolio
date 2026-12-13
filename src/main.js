@@ -27,28 +27,68 @@ function setOpen(open) {
 
 folder.addEventListener('click', () => {
   resetTilt();
-  setOpen(!stage.classList.contains('open'));
+  const open = !stage.classList.contains('open');
+  setOpen(open);
+  replaceHash(open ? '#projects' : '');
+});
+
+// URL hash mirrors the UI state, so every view can be linked and reopened
+const views = {
+  about: 'About',
+  skills: 'Skills',
+  contact: 'Contact',
+  cv: 'View CV',
+  'social-media': 'Social Media Design',
+  print: 'Print Design',
+  'ui-ux': 'UI/UX & Web Design',
+  'ai-content': 'AI & Content Creation',
+};
+const projectViews = ['social-media', 'print', 'ui-ux', 'ai-content'];
+
+function replaceHash(hash) {
+  history.replaceState(null, '', location.pathname + location.search + hash);
+}
+
+function applyHash() {
+  const key = location.hash.slice(1);
+  if (key === 'projects' || projectViews.includes(key)) setOpen(true);
+  const title = views[key];
+  if (!title) {
+    if (dialog.open) dialog.close();
+    return;
+  }
+  document.querySelector('#detailTitle').textContent = title;
+  document.querySelector('#detailText').textContent = descriptions[title];
+  if (!dialog.open) dialog.showModal();
+}
+
+addEventListener('hashchange', applyHash);
+
+dialog.addEventListener('close', () => {
+  if (views[location.hash.slice(1)]) {
+    replaceHash(stage.classList.contains('open') ? '#projects' : '');
+  }
+});
+
+document.querySelectorAll('[data-view]').forEach((el) => {
+  el.addEventListener('click', () => {
+    location.hash = el.dataset.view;
+  });
 });
 
 document.querySelector('#explore').addEventListener('click', () => {
   setOpen(true);
-  stage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  replaceHash('#projects');
+  stage.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 });
 
-document.querySelector('#navProjects').addEventListener('click', (e) => {
-  e.preventDefault();
-  document.querySelector('#explore').click();
+const motionToggle = document.querySelector('#motionToggle');
+motionToggle.addEventListener('click', () => {
+  const paused = stage.classList.toggle('paused');
+  motionToggle.textContent = paused ? 'Play animation' : 'Pause animation';
 });
 
-document.querySelectorAll('[data-info]').forEach((el) => {
-  el.addEventListener('click', (e) => {
-    e.preventDefault();
-    const title = el.dataset.info;
-    document.querySelector('#detailTitle').textContent = title;
-    document.querySelector('#detailText').textContent = descriptions[title] ?? '';
-    dialog.showModal();
-  });
-});
+applyHash();
 
 // Folder tilts toward the pointer
 let idleTimer;
@@ -60,7 +100,7 @@ function resetTilt() {
 }
 
 stage.addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'touch' || stage.classList.contains('open') || reducedMotion.matches) return;
+  if (e.pointerType === 'touch' || stage.classList.contains('paused') || stage.classList.contains('open') || reducedMotion.matches) return;
   const r = stage.getBoundingClientRect();
   const x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
   const y = (e.clientY - r.top - r.height * 0.55) / (r.height / 2);

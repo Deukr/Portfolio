@@ -4,22 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Digital Specialist portfolio: design, digital content, AI tools and multilingual materials. Erfurt, Germany." />
+    <meta name="theme-color" content="#fafafa" />
     <title>Digital Specialist — Portfolio</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <main class="page">
       <header class="site-header">
         <strong class="logo">PORTFOLIO</strong>
         <nav aria-label="Main">
-          <a href="#about" data-info="About">About</a>
-          <a href="#projects" id="navProjects">Projects</a>
-          <a href="#skills" data-info="Skills">Skills</a>
-          <a href="#contact" data-info="Contact">Contact</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
         </nav>
       </header>
 
-      <section class="hero">
+      <section class="hero" id="content" tabindex="-1">
         <div class="hero-text">
           <div class="eyebrow">DESIGN · CONTENT · AI · WEB</div>
           <h1>Digital <span>Specialist</span></h1>
@@ -28,8 +30,8 @@
             I design visual and digital content, create multilingual materials and bring ideas to life with modern tools.
           </p>
           <div class="actions">
-            <button class="btn" id="explore">Explore my work ↗</button>
-            <button class="btn secondary" data-info="View CV">View CV</button>
+            <button class="btn" id="explore">Explore My Work <span aria-hidden="true">↗</span></button>
+            <button class="btn secondary" data-view="cv">View CV</button>
           </div>
         </div>
 
@@ -37,10 +39,6 @@
           <div class="glow"></div>
           <span class="spark" aria-hidden="true">✦</span>
           <span class="spark s2" aria-hidden="true">✧</span>
-          <button class="project p1" data-info="Social Media Design">Social Media Design</button>
-          <button class="project p2" data-info="Print Design">Print Design</button>
-          <button class="project p3" data-info="UI/UX &amp; Web Design">UI/UX &amp; Web Design</button>
-          <button class="project p4" data-info="AI &amp; Content Creation">AI &amp; Content Creation</button>
           <button class="folder" id="folder" aria-label="Open portfolio" aria-expanded="false">
             <span class="folder-motion">
               <span class="folder-float">
@@ -51,18 +49,23 @@
               </span>
             </span>
           </button>
+          <button class="project p1" data-view="social-media">Social Media Design</button>
+          <button class="project p2" data-view="print">Print Design</button>
+          <button class="project p3" data-view="ui-ux">UI/UX &amp; Web Design</button>
+          <button class="project p4" data-view="ai-content">AI &amp; Content Creation</button>
+          <button class="motion-toggle" id="motionToggle">Pause animation</button>
           <span class="hint" id="hint" aria-live="polite">Click to open my portfolio</span>
         </div>
       </section>
 
       <section class="stats" aria-label="Key achievements">
-        <div><b>45K+</b><small>Followers across TikTok &amp; Instagram</small></div>
+        <div><b>45K+</b><small>Followers across <span translate="no">TikTok</span> &amp; <span translate="no">Instagram</span></small></div>
         <div><b>1M+</b><small>Monthly video views</small></div>
         <div><b>10</b><small>Languages for visual material adaptation</small></div>
       </section>
     </main>
 
-    <dialog id="detail">
+    <dialog id="detail" aria-labelledby="detailTitle">
       <h2 id="detailTitle"></h2>
       <p id="detailText"></p>
       <form method="dialog"><button class="btn">Close</button></form>

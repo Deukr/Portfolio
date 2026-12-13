@@ -32,6 +32,8 @@ a:hover { text-decoration: underline; }
 }
 
 /* Header */
+.skip-link { position: absolute; left: 16px; top: -100px; padding: 10px 14px; background: #fff; border-radius: 8px; z-index: 10; }
+.skip-link:focus { top: 16px; }
 .site-header { display: flex; justify-content: space-between; align-items: center; }
 .logo { font-size: 22px; }
 nav { display: flex; gap: 22px; }
@@ -53,6 +55,7 @@ h1 {
   letter-spacing: -4px;
   font-weight: 500;
   margin: 24px 0;
+  text-wrap: balance;
 }
 h1 span { color: var(--accent); display: block; }
 .lead { font-size: 19px; margin: 0 0 6px; }
@@ -70,9 +73,13 @@ h1 span { color: var(--accent); display: block; }
   color: #fff;
 }
 .btn.secondary { background: transparent; color: var(--accent); }
+.btn:hover { background: #63409a; border-color: #63409a; }
+.btn.secondary:hover { background: #efe5fa; }
+
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: #7952b333; }
 
 /* Folder stage */
-.stage { position: relative; height: 400px; display: grid; place-items: center; isolation: isolate; }
+.stage { position: relative; height: 400px; display: grid; place-items: center; isolation: isolate; scroll-margin-top: 16px; }
 .glow { position: absolute; inset: 10%; background: radial-gradient(ellipse, #e1cdf7, transparent 70%); z-index: -1; }
 .spark { position: absolute; color: var(--accent-light); font-size: 36px; top: 10%; right: 12%; }
 .spark.s2 { top: 22%; left: 7%; right: auto; font-size: 28px; }
@@ -139,16 +146,23 @@ h1 span { color: var(--accent); display: block; }
   box-shadow: 0 8px 22px #7952b326;
   opacity: 0; visibility: hidden;
   transform: translate(-50%, 0) scale(.5);
-  transition: transform .65s cubic-bezier(.2, .8, .2, 1.15), opacity .4s, visibility .4s;
+  transition: transform .65s cubic-bezier(.2, .8, .2, 1.15), opacity .4s, visibility .4s, background-color .2s, border-color .2s;
   z-index: 2;
 }
 
+.project:hover { background: #f3ebfd; border-color: var(--accent); }
+
+.motion-toggle { position: absolute; top: 0; right: 0; font: inherit; font-size: 12px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; z-index: 3; }
+.motion-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
 /* Open state */
-.stage.open .folder { transform: translate(-50%, 22%) scale(.8); }
+.stage.open .motion-toggle { visibility: hidden; }
+.stage.open .folder { transform: translate(-50%, 12%) scale(.75); }
 .stage.open .front { transform: rotateX(-24deg); }
 .stage.open .folder-motion { transform: none; }
 .folder.tracking .folder-float,
-.stage.open .folder-float { animation-play-state: paused; }
+.stage.open .folder-float,
+.stage.paused .folder-float { animation-play-state: paused; }
 .stage.open .project { opacity: 1; visibility: visible; transform: translate(var(--x), var(--y)) scale(1); }
 .stage.open .p1 { --x: -105%; --y: -210%; }
 .stage.open .p2 { --x: 5%; --y: -210%; transition-delay: .07s; }
@@ -176,7 +190,7 @@ h1 span { color: var(--accent); display: block; }
 .stats small { color: var(--muted); }
 
 /* Dialog */
-dialog { border: 1px solid #e3d3f5; border-radius: 16px; padding: 28px; max-width: 90%; width: 420px; color: #251b35; }
+dialog { border: 1px solid #e3d3f5; border-radius: 16px; padding: 28px; max-width: 90%; width: 420px; color: #251b35; overscroll-behavior: contain; }
 dialog::backdrop { background: #251b3566; }
 dialog .btn { margin-top: 12px; }
 
@@ -188,6 +202,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent-light); 
   nav { gap: 14px; font-size: 13px; }
   .hero { grid-template-columns: 1fr; padding-top: 35px; gap: 0; }
   .stage { height: 360px; }
+  .stage.open .folder { transform: translate(-50%, 6%) scale(.7); }
   h1 { letter-spacing: -2px; }
   .project { font-size: 12px; }
   .stats b { font-size: 27px; }
@@ -197,5 +212,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent-light); 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .folder-float { animation: none; }
+  .motion-toggle { display: none; }
   .folder-motion { transform: none !important; }
 }
